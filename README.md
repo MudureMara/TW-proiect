@@ -13,6 +13,8 @@
 
 6. [Plan de implementare](docs/implementation-plan.md)
 
+7. [Testing](docs/testing.dm)
+
 ## 1. Descrierea proiectului
 
 Planify este o platformă web destinată organizării și gestionării activităților personale și de grup. Aplicația urmărește centralizarea mai multor funcționalități organizatorice într-un singur spațiu digital, eliminând necesitatea utilizării mai multor aplicații separate pentru gestionarea sarcinilor, cheltuielilor, evenimentelor și documentelor.
@@ -106,3 +108,17 @@ Ambele studente vor colabora la:
 - Testarea funcționalităților și verificarea integrității datelor.
 - Gestionarea repository-ului GitHub și versionarea codului.
 - Realizarea documentației și pregătirea prezentării finale.
+
+## 8. Funcționalități implementate (Backend API)
+* **Autentificare și autorizare:** Înregistrare cont nou (`/auth/register`), autentificare (`/auth/login`) cu generare de token JWT și protejarea rutelor private prin middleware-ul `verifyToken`.
+* **Gestionarea grupurilor:** Crearea unui grup nou cu generare automată de cod unic de invitație (`group_code`), alăturarea într-un grup existent pe baza codului, listarea grupurilor utilizatorului și vizualizarea membrilor unui grup.
+* **Gestionarea sarcinilor (Tasks):** Crearea de sarcini într-un grup (cu titlu, descriere, prioritate, termen limită și atribuire liberă către oricare membru), listarea sarcinilor grupului, actualizarea statusului (`todo`, `in_progress`, `done`) sau a detaliilor și ștergerea sarcinilor.
+* **Sistem de notificări:** Generarea automată a notificărilor persistente pentru membrii grupului la adăugarea unei sarcini noi.
+
+### Instructiuni de instalare
+```bash
+   git clone https://github.com/MudureMara/TW-proiect.git
+   cd <nume_folder_cu_repo_clonat>
+   npm install
+```
+_rulare_: `node server.js`
