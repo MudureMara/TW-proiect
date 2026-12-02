@@ -25,7 +25,7 @@ const taskForm = document.getElementById('taskForm');
 const taskFormMessage = document.getElementById('taskFormMessage');
 const tasksMessage = document.getElementById('tasksMessage');
 const saveTaskButton = document.getElementById('saveTaskButton');
-
+const groupContextBar = document.getElementById('groupContextBar'); 
 let groups = [];
 let allTasks = [];
 let membersByGroup = {};
@@ -179,6 +179,67 @@ async function loadMembers(groupId) {
     }
 }
 
+async function updateGroupContextBar() {
+    if (!groupContextBar) return;
+
+    const selectedGroupId = groupsContainer.value;
+
+    if (!selectedGroupId || selectedGroupId === 'all') {
+        groupContextBar.style.display = 'none';
+        groupContextBar.replaceChildren();
+        return;
+    }
+
+    const group = groups.find(g => String(g.id) === String(selectedGroupId));
+    if (!group) {
+        groupContextBar.style.display = 'none';
+        return;
+    }
+
+    if (!membersByGroup[group.id]) {
+        try {
+            membersByGroup[group.id] = await apiRequest(`/groups/${group.id}/members`);
+        } catch (error) {
+            console.error('Eroare membri context bar:', error);
+        }
+    }
+
+    const members = membersByGroup[group.id] || [];
+    groupContextBar.style.display = 'flex';
+    groupContextBar.replaceChildren();
+
+    const leftDiv = createElement('div', 'context-group-info');
+    leftDiv.appendChild(createElement('span', 'context-group-title', `${group.group_name}`));
+
+    const membersDiv = createElement('div', 'context-members');
+    membersDiv.appendChild(createElement('span', 'context-members-label', `Membri (${members.length}):`));
+
+    members.forEach(member => {
+        const isAdmin = member.role === 'admin' || member.id === group.created_by;
+        const chip = createElement(
+            'span',
+            isAdmin ? 'context-member-chip is-admin' : 'context-member-chip',
+            isAdmin ? `👑 ${member.name} (Admin)` : member.name
+        );
+        membersDiv.appendChild(chip);
+    });
+
+    const resetBtn = createElement('button', 'reset-group-filter-btn', 'Vezi toate grupurile');
+    resetBtn.type = 'button';
+    resetBtn.addEventListener('click', () => {
+        groupsContainer.value = 'all';
+        window.history.replaceState({}, '', 'tasks.html');
+        handleGroupFilterChange();
+    });
+
+    groupContextBar.append(leftDiv, membersDiv, resetBtn);
+}
+
+async function handleGroupFilterChange() {
+    renderTasks();
+    await updateGroupContextBar();
+}
+
 async function loadTasks() {
     tasksContainer.replaceChildren(
         createElement('p', 'task-loading', 'Se încarcă sarcinile...')
@@ -283,8 +344,9 @@ function renderTasks() {
 
         const meta = createElement('div', 'task-meta');
 
+        const colorIndex = Math.abs(Number(task.group_id) || 0) % 3;
         meta.appendChild(
-            createElement('span', 'task-group-tag', task.group_name)
+            createElement('span', `task-group-tag group-color-${colorIndex}`, task.group_name)
         );
 
         const priorityClass = ['low', 'medium', 'high'].includes(task.priority)
@@ -292,16 +354,15 @@ function renderTasks() {
             : 'priority-medium';
 
         meta.appendChild(
-            createElement(
-                'span',
-                `priority-tag ${priorityClass}`,
-                priorityLabel(task.priority)
-            )
+            createElement('span', `priority-tag ${priorityClass}`, priorityLabel(task.priority))
         );
 
-        const assignee = task.assigned_to_name || 'Neatribuită';
+        const assigneeText = task.assigned_to_name
+            ? `${task.assigned_to_name}`
+            : 'Neatribuită';
+
         meta.appendChild(
-            createElement('span', 'task-group-tag', assignee)
+            createElement('span', 'task-assignee-tag', assigneeText)
         );
 
         titleArea.append(title, description, meta);
@@ -412,6 +473,11 @@ function openModal() {
     );
     document.getElementById('taskAssignee').options[0].value = '';
 
+    if (groupsContainer.value && groupsContainer.value !== 'all') {
+        taskGroupSelect.value = groupsContainer.value;
+        loadMembers(groupsContainer.value);
+    }
+
     taskModal.classList.add('is-open');
     taskModal.setAttribute('aria-hidden', 'false');
     document.getElementById('taskTitle').focus();
@@ -450,7 +516,7 @@ taskGroupSelect.addEventListener('change', () => {
     loadMembers(taskGroupSelect.value);
 });
 
-groupsContainer.addEventListener('change', renderTasks);
+groupsContainer.addEventListener('change', handleGroupFilterChange);
 statusFilter.addEventListener('change', renderTasks);
 
 
@@ -535,7 +601,7 @@ async function initTasksPage() {
         if (groupId && groups.some(group => String(group.id) === groupId)) {
             groupsContainer.value = groupId;
             taskGroupSelect.value = groupId;
-            renderTasks();
+            await handleGroupFilterChange();
             await loadMembers(groupId);
         }
 

@@ -218,7 +218,7 @@ router.post('/:groupID/tasks', verifyToken, (req, res) => {
 
         // notificare pt ceilalti
         const others = members.filter(m => m.group_id === groupID && m.user_id !== req.user.id);
-        const nextNotifID = notifications.length > 0 ? Math.max(...notifications,map(n => n.id)) + 1 : 1;
+        let nextNotifID = notifications.length > 0 ? Math.max(...notifications,map(n => n.id)) + 1 : 1;
         others.forEach(member => {
             notifications.push({
                 id: nextNotifID++,
