@@ -24,6 +24,10 @@ Testarea endpoint-urilor backend a fost realizată folosind **Postman**.
 | **Sarcini** | `GET /groups/:groupID/tasks` | Listare sarcini ale grupului | `200 OK` | Returnează sarcinile grupului incluzând `assigned_to_name` |
 | **Sarcini** | `PUT /tasks/:id/status` | Actualizare status din `"todo"` în `"done"` | `200 OK` | Status actualizat în `tasks.json` |
 | **Sarcini** | `DELETE /tasks/:id` | Ștergere sarcină existentă | `200 OK` | Sarcină eliminată din `tasks.json` |
+| **UI + Grupuri** | Dashboard (`+ Grup nou`) | Creare grup din modal și reîncărcare automată a listei | `201 Created` | Grupul apare instant pe Dashboard cu cod unic generat și badge `Admin` |
+| **UI + Grupuri** | Dashboard (`Intră cu cod`) | Alăturare utilizator secundar cu codul copiat din card | `201 Created` | Utilizatorul intră în grup și apare în lista de membri a grupului |
+| **UI + Sarcini** | Dashboard -> `Deschide` | Navigare către `tasks.html?groupId=...` | `200 OK` | Dropdown-ul de grup se pre-selectează, sarcinile sunt filtrate, iar bara de context afișează membrii grupului |
+| **UI + Sarcini** | `tasks.html` (`+ Sarcină nouă`) | Creare sarcină cu responsabil atribuit din grupul curent | `201 Created` | Sarcina apare în listă cu tag-ul colorat al grupului și numele responsabilului |
 
 ---
 
@@ -33,6 +37,7 @@ Testarea endpoint-urilor backend a fost realizată folosind **Postman**.
 1. **Lipsa variabilei `JWT_SECRET` la rularea pe alt mediu:** Deoarece `.env` este exclus prin `.gitignore`, semnarea token-ului la login genera `Error: secretOrPrivateKey must have a value`
 2. **Compararea tipurilor de date la parametrii din URL:** `req.params.id` este primit ca `string`, iar ID-urile din JSON sunt salvate ca `number`. Rezolvat prin conversia explicită cu `parseInt()`.
 3. **Generarea ID-urilor după ștergere:** Calculul `tasks.length + 1` putea genera ID-uri duplicate după apelarea `DELETE /tasks/:id`. Înlocuit cu `Math.max(...ids) + 1`.
+4. Accesarea `/public/login.html` returna `Cannot GET` deoarece `express.static('public')` mapează conținutul directorului `public` direct la rădăcina serverului (`/login.html`). Rezolvat prin configurarea `express.static` în `server.js` și rutarea corectă la `/login.html`.
 
 ### Limitări cunoscute ale versiunii curente:
 * **Permisiuni simplificate pe operațiile `PUT` / `DELETE` la sarcini:** În versiunea curentă cu fișiere JSON, verificarea apartenenței la grup pe rutele `/tasks/:id` a fost simplificată pentru rapiditatea integrării cu frontend-ul (presupunând că interfața afișează doar sarcinile grupului curent). Într-o versiune de producție, această verificare va fi reintrodusă la nivel de middleware.
