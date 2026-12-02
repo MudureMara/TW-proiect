@@ -109,12 +109,17 @@ Ambele studente vor colabora la:
 - Gestionarea repository-ului GitHub și versionarea codului.
 - Realizarea documentației și pregătirea prezentării finale.
 
-## 8. Funcționalități implementate (Backend API)
+## 8. Funcționalități implementate
 * **Autentificare și autorizare:** Înregistrare cont nou (`/auth/register`), autentificare (`/auth/login`) cu generare de token JWT și protejarea rutelor private prin middleware-ul `verifyToken`.
 * **Gestionarea grupurilor:** Crearea unui grup nou cu generare automată de cod unic de invitație (`group_code`), alăturarea într-un grup existent pe baza codului, listarea grupurilor utilizatorului și vizualizarea membrilor unui grup.
 * **Gestionarea sarcinilor (Tasks):** Crearea de sarcini într-un grup (cu titlu, descriere, prioritate, termen limită și atribuire liberă către oricare membru), listarea sarcinilor grupului, actualizarea statusului (`todo`, `in_progress`, `done`) sau a detaliilor și ștergerea sarcinilor.
 * **Sistem de notificări:** Generarea automată a notificărilor persistente pentru membrii grupului la adăugarea unei sarcini noi.
-
+* **Integrare UI Dashboard & Sarcini:**
+  * Vizualizarea grupurilor active pe Dashboard cu afisarea codului de invitatie, a listei de membri si a rolului
+  * Crearea unui grup nou (`POST /groups/create-group`) si alaturarea intr-un grup existent pe baza de cod (`POST /groups/join`) direct din modalele dedicate din Dashboard
+  * Deschiderea unui grup din Dashboard redirectioneaza catre pagina de sarcini (`tasks.html?groupId=...`) cu filtrarea automata a sarcinilor si afisarea unei bare de context (cod grup, membri, roluri).
+  * Inregistrare si autentificare, conectat la rutele `/auth`, cu salvarea token-ului JWT in browser si redirectionare automata catre spatiul de lucru
+    
 ### Instructiuni de instalare
 ```bash
    git clone https://github.com/MudureMara/TW-proiect.git
