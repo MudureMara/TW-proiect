@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planify | Sarcini</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/tasks.css">
+</head>
+<body class="dashboard-page tasks-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+            <span class="brand-icon">P</span>
+            <span>Planify</span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">O</span>
+                <span>Acasă</span>
+            </a>
+            <a href="dashboard.html#groupsSection" class="nav-link">
+                <span class="nav-icon">G</span>
+                <span>Grupuri</span>
+            </a>
+            <a href="tasks.html" class="nav-link active">
+                <span class="nav-icon">S</span>
+                <span>Sarcini</span>
+            </a>
+            <a href="#" class="nav-link disabled-link">
+                <span class="nav-icon">C</span>
+                <span>Cheltuieli</span>
+            </a>
+            <a href="#" class="nav-link disabled-link">
+                <span class="nav-icon">D</span>
+                <span>Documente</span>
+            </a>
+            <a href="#" class="nav-link disabled-link">
+                <span class="nav-icon">K</span>
+                <span>Calendar</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">U</div>
+            <div class="profile-info">
+                <strong id="sidebarUserName">Utilizator</strong>
+                <span>Cont personal</span>
+            </div>
+            <button type="button" id="logoutButton" class="logout-button"
+                    title="Deconectare">↪</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main tasks-main">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="tasks-eyebrow">ORGANIZARE ȘI PRODUCTIVITATE</span>
+                <h1>Sarcinile mele</h1>
+                <p>Ține evidența lucrurilor de făcut și organizează-le împreună cu grupul tău.</p>
+            </div>
+            <div class="header-avatar" id="headerAvatar">U</div>
+        </header>
+
+        <section class="tasks-hero">
+            <div>
+                <span class="hero-overline">PLANIFICĂ. ORGANIZEAZĂ. REUȘEȘTE.</span>
+                <h2>Un pas mic în fiecare zi<br>te duce mai aproape de obiectiv.</h2>
+                <p>Toate sarcinile grupurilor tale, într-un singur loc.</p>
+            </div>
+            <div class="hero-decoration" aria-hidden="true">✳</div>
+        </section>
+
+        <section class="task-summary">
+            <article class="task-summary-card">
+                <span class="summary-icon summary-green">◷</span>
+                <div>
+                    <span class="summary-label">TOATE SARCINILE</span>
+                    <strong id="allTasksCount">—</strong>
+                </div>
+            </article>
+
+            <article class="task-summary-card">
+                <span class="summary-icon summary-peach">↗</span>
+                <div>
+                    <span class="summary-label">ÎN DESFĂȘURARE</span>
+                    <strong id="activeTasksCount">—</strong>
+                </div>
+            </article>
+
+            <article class="task-summary-card">
+                <span class="summary-icon summary-sage">✓</span>
+                <div>
+                    <span class="summary-label">FINALIZATE</span>
+                    <strong id="completedTasksCount">—</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="tasks-panel">
+            <div class="tasks-panel-header">
+                <div>
+                    <h2>Lista sarcinilor</h2>
+                    <p>Urmărește progresul activităților tale.</p>
+                </div>
+
+                <button type="button" class="new-task-button" id="openTaskModal">
+                    <span>＋</span> Sarcină nouă
+                </button>
+            </div>
+
+            <div class="task-toolbar">
+                <div class="task-filter-group">
+                    <label for="groupFilter">Grup</label>
+                    <select id="groupFilter">
+                        <option value="all">Toate grupurile</option>
+                    </select>
+                </div>
+
+                <div class="task-filter-group">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter">
+                        <option value="all">Toate statusurile</option>
+                        <option value="todo">De făcut</option>
+                        <option value="in_progress">În desfășurare</option>
+                        <option value="done">Finalizate</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="task-list" id="tasksContainer">
+                <p class="task-loading">Se încarcă sarcinile...</p>
+            </div>
+
+            <p id="tasksMessage" class="tasks-message" role="status"></p>
+        </section>
+
+    </main>
+</div>
+
+<!-- MODAL CREARE SARCINĂ -->
+<div class="task-modal-overlay" id="taskModal" aria-hidden="true">
+    <section class="task-modal" role="dialog" aria-modal="true"
+             aria-labelledby="modalTitle">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">PLANIFICARE</span>
+                <h2 id="modalTitle">Sarcină nouă</h2>
+                <p>Adaugă o activitate pentru grupul tău.</p>
+            </div>
+            <button type="button" class="modal-close" id="closeTaskModal"
+                    aria-label="Închide">×</button>
+        </div>
+
+        <form id="taskForm">
+            <div class="form-field">
+                <label for="taskTitle">Titlul sarcinii *</label>
+                <input type="text" id="taskTitle" name="title"
+                       placeholder="Ex. Pregătirea prezentării" required maxlength="120">
+            </div>
+
+            <div class="form-field">
+                <label for="taskDescription">Descriere</label>
+                <textarea id="taskDescription" name="description"
+                          rows="3" placeholder="Adaugă câteva detalii despre sarcină..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="taskGroup">Grup *</label>
+                    <select id="taskGroup" name="group" required>
+                        <option value="">Alege grupul</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="taskPriority">Prioritate</label>
+                    <select id="taskPriority" name="priority">
+                        <option value="low">Scăzută</option>
+                        <option value="medium" selected>Medie</option>
+                        <option value="high">Ridicată</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="taskDueDate">Termen limită</label>
+                    <input type="date" id="taskDueDate" name="due_date">
+                </div>
+
+                <div class="form-field">
+                    <label for="taskAssignee">Responsabil</label>
+                    <select id="taskAssignee" name="assigned_to">
+                        <option value="">Nimeni încă</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="taskFormMessage" class="task-form-message" role="alert"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button" id="cancelTask">
+                    Anulează
+                </button>
+                <button type="submit" class="save-task-button" id="saveTaskButton">
+                    Creează sarcina
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<script src="js/tasks.js"></script>
+</body>
+</html>

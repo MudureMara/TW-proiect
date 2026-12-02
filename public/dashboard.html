@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planify | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a href="dashboard.html" class="sidebar-brand">
+                <span class="brand-icon">P</span>
+                <span>Planify</span>
+            </a>
+
+            <div class="sidebar-section-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link active">
+                    <span class="nav-icon">O</span>
+                    <span>Acasă</span>
+                </a>
+
+                <a href="#groupsSection" class="nav-link">
+                    <span class="nav-icon">G</span>
+                    <span>Grupuri</span>
+                </a>
+
+                <a href="tasks.html" class="nav-link">
+                    <span class="nav-icon">S</span>
+                    <span>Sarcini</span>
+                </a>
+
+                <a href="#" class="nav-link disabled-link">
+                    <span class="nav-icon">C</span>
+                    <span>Cheltuieli</span>
+                </a>
+
+                <a href="#" class="nav-link disabled-link">
+                    <span class="nav-icon">D</span>
+                    <span>Documente</span>
+                </a>
+
+                <a href="#" class="nav-link disabled-link">
+                    <span class="nav-icon">K</span>
+                    <span>Calendar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar" id="sidebarAvatar">U</div>
+
+                <div class="profile-info">
+                    <strong id="sidebarUserName">Utilizator</strong>
+                    <span>Cont personal</span>
+                </div>
+
+                <button type="button" id="logoutButton" class="logout-button"
+                        title="Deconectare">
+                    ↪
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p id="welcomeMessage">Bun venit! Iată ce se întâmplă în spațiile tale.</p>
+                </div>
+
+                <div class="header-avatar" id="headerAvatar">U</div>
+            </header>
+
+            <section class="welcome-banner">
+                <h2>Mai multă organizare, mai puțin stres.</h2>
+                <p id="bannerMessage">
+                    Toate activitățile tale, într-un singur loc.
+                </p>
+            </section>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-label">GRUPURI ACTIVE</div>
+                    <div class="stat-content">
+                        <strong id="groupsCount">—</strong>
+                        <span>În spațiile tale</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">SARCINI ÎN CURS</div>
+                    <div class="stat-content">
+                        <strong id="tasksCount">—</strong>
+                        <span>De finalizat</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">EVENIMENTE</div>
+                    <div class="stat-content">
+                        <strong class="stat-placeholder">—</strong>
+                        <span>Calendar disponibil în curând</span>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="dashboard-content-grid">
+
+                <article class="content-card groups-card" id="groupsSection">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Grupurile mele</h2>
+                            <p>Organizează activitățile împreună.</p>
+                        </div>
+                    </div>
+
+                    <div id="groupsContainer" class="groups-grid">
+                        <p class="loading-message">Se încarcă grupurile...</p>
+                    </div>
+                </article>
+
+                <article class="content-card tasks-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Sarcini apropiate</h2>
+                            <p>Ce urmează să faci.</p>
+                        </div>
+
+                        <a href="tasks.html" class="view-all-link">
+                            Vezi toate
+                        </a>
+                    </div>
+
+                    <div id="upcomingTasksContainer" class="upcoming-tasks">
+                        <p class="loading-message">Se încarcă sarcinile...</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <div id="dashboardMessage" class="dashboard-message"></div>
+
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
