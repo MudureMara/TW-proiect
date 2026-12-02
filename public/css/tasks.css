@@ -626,3 +626,113 @@
         padding: 20px;
     }
 }
+
+/* BARĂ CONTEXT GRUP & MEMBRI ÎN TASKS.HTML */
+.group-context-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    border: 1px solid #DCE5D9;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #F3F7F1, #FAFBF8);
+}
+
+.context-group-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.context-group-title {
+    color: #20362D;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.context-code-pill {
+    padding: 4px 8px;
+    border: 1px dashed rgba(66, 107, 87, 0.35);
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #365E4B;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.context-members {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.context-members-label {
+    color: #75847B;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.context-member-chip {
+    padding: 4px 9px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAE2;
+    color: #365E4B;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.context-member-chip.is-admin {
+    background: #E2EBDD;
+    border-color: #B9D2BE;
+    font-weight: 700;
+}
+
+.reset-group-filter-btn {
+    padding: 6px 11px;
+    border: 1px solid #D3DDD1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #426B57;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset-group-filter-btn:hover {
+    background: #426B57;
+    color: #FFFFFF;
+}
+
+.task-group-tag.group-color-0 {
+    background: #E2EBDD;
+    color: #365E4B;
+}
+
+.task-group-tag.group-color-1 {
+    background: #FBE9E2;
+    color: #9E5642;
+}
+
+.task-group-tag.group-color-2 {
+    background: #EAEFF5;
+    color: #435D7A;
+}
+
+.task-assignee-tag {
+    padding: 5px 8px;
+    border-radius: 7px;
+    background: #F5F7F2;
+    border: 1px solid #E5EAE2;
+    color: #435A49;
+    font-size: 9px;
+    font-weight: 600;
+}

@@ -26,10 +26,10 @@
                     <span>Acasă</span>
                 </a>
 
-                <a href="#groupsSection" class="nav-link">
+                <!-- <a href="#groupsSection" class="nav-link">
                     <span class="nav-icon">G</span>
                     <span>Grupuri</span>
-                </a>
+                </a> -->
 
                 <a href="tasks.html" class="nav-link">
                     <span class="nav-icon">S</span>
@@ -121,6 +121,15 @@
                             <h2>Grupurile mele</h2>
                             <p>Organizează activitățile împreună.</p>
                         </div>
+
+                        <div class="group-header-actions">
+                            <button type="button" class="join-group-button" id="openJoinModal">
+                                Intră cu cod
+                            </button>
+                            <button type="button" class="new-group-button" id="openGroupModal">
+                                <span>＋</span> Grup nou
+                            </button>
+                        </div>
                     </div>
 
                     <div id="groupsContainer" class="groups-grid">
@@ -148,10 +157,83 @@
             </section>
 
             <div id="dashboardMessage" class="dashboard-message"></div>
-
         </main>
     </div>
 
+    <!-- MODAL CREARE GRUP -->
+    <div class="group-modal-overlay" id="groupModal" aria-hidden="true">
+        <section class="group-modal" role="dialog" aria-modal="true"
+                 aria-labelledby="groupModalTitle">
+
+            <div class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">SPAȚIU DE LUCRU</span>
+                    <h2 id="groupModalTitle">Grup nou</h2>
+                    <p>Creează un grup și invită colegii folosind codul generat.</p>
+                </div>
+                <button type="button" class="modal-close" id="closeGroupModal"
+                        aria-label="Închide">×</button>
+            </div>
+
+            <form id="groupForm">
+                <div class="form-field">
+                    <label for="groupName">Numele grupului *</label>
+                    <input type="text" id="groupName" name="group_name"
+                           placeholder="Ex. Proiect TW, Echipa Marketing..." required maxlength="80">
+                </div>
+
+                <p id="groupFormMessage" class="group-form-message" role="alert"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-button" id="cancelGroup">
+                        Anulează
+                    </button>
+                    <button type="submit" class="save-group-button" id="saveGroupButton">
+                        Creează grupul
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- MODAL ALĂTURARE GRUP CU COD -->
+    <div class="group-modal-overlay" id="joinGroupModal" aria-hidden="true">
+        <section class="group-modal" role="dialog" aria-modal="true"
+                 aria-labelledby="joinModalTitle">
+
+            <div class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">INVITAȚIE</span>
+                    <h2 id="joinModalTitle">Intră într-un grup</h2>
+                    <p>Introdu codul primit de la administratorul grupului.</p>
+                </div>
+                <button type="button" class="modal-close" id="closeJoinModal"
+                        aria-label="Închide">×</button>
+            </div>
+
+            <form id="joinGroupForm">
+                <div class="form-field">
+                    <label for="inviteCodeInput">Codul grupului *</label>
+                    <input type="text" id="inviteCodeInput" name="group_code"
+                           placeholder="Ex. A8K92P" required maxlength="12"
+                           style="text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">
+                </div>
+
+                <p id="joinFormMessage" class="group-form-message" role="alert"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-button" id="cancelJoin">
+                        Anulează
+                    </button>
+                    <button type="submit" class="save-group-button" id="submitJoinButton">
+                        Alătură-te
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script src="js/dashboard.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
 </html>

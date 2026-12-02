@@ -1359,3 +1359,320 @@
         animation: none !important;
     }
 }
+
+/* BUTON CREARE GRUP */
+.new-group-button {
+    padding: 9px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    border-radius: 10px;
+    background: #426B57;
+    color: white;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(66, 107, 87, 0.16);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.new-group-button span {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.new-group-button:hover {
+    background: #345844;
+    transform: translateY(-2px);
+}
+
+.group-members-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin: 0 0 12px;
+    max-width: 100%;
+}
+
+.member-pill {
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #365E4B;
+    font-size: 9px;
+    font-weight: 600;
+    max-width: 95px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.member-pill-more {
+    background: rgba(66, 107, 87, 0.12);
+    color: #426B57;
+}
+
+.group-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    background: rgba(26, 46, 35, 0.48);
+    backdrop-filter: blur(5px);
+}
+
+.group-modal-overlay.is-open {
+    display: flex;
+}
+
+.group-modal {
+    width: min(100%, 480px);
+    padding: 27px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 22px;
+    background: #FFF;
+    box-shadow: 0 25px 80px rgba(20, 43, 29, 0.22);
+    animation: modalAppear 0.2s ease-out;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.modal-eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: #8BA08E;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.modal-header h2 {
+    margin: 0 0 6px;
+    color: #20362D;
+    font-size: 21px;
+    letter-spacing: -0.6px;
+}
+
+.modal-header p {
+    margin: 0;
+    color: #89968D;
+    font-size: 11px;
+}
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: #F3F5F0;
+    color: #526B59;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.form-field label {
+    color: #435A49;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.form-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #E3E9E0;
+    border-radius: 10px;
+    outline: none;
+    background: #FAFBF8;
+    color: #263C30;
+    font: inherit;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.form-field input:focus {
+    border-color: #8BAE91;
+    box-shadow: 0 0 0 3px rgba(111, 146, 123, 0.12);
+}
+
+.group-form-message {
+    min-height: 16px;
+    margin: 6px 0 0;
+    color: #B65E4E;
+    font-size: 11px;
+}
+
+.group-form-message:empty {
+    display: none;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 17px;
+    padding-top: 17px;
+    border-top: 1px solid #EFF1EB;
+}
+
+.cancel-button,
+.save-group-button {
+    padding: 11px 17px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cancel-button {
+    border: 1px solid #E5EAE2;
+    background: white;
+    color: #75847B;
+}
+
+.cancel-button:hover {
+    background: #F5F7F2;
+}
+
+.save-group-button {
+    border: none;
+    background: #426B57;
+    color: white;
+}
+
+.save-group-button:hover {
+    background: #345844;
+    transform: translateY(-2px);
+}
+
+.save-group-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.group-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.join-group-button {
+    padding: 9px 13px;
+    border: 1px solid #D3DDD1;
+    border-radius: 10px;
+    background: #F4F7F2;
+    color: #426B57;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.join-group-button:hover {
+    background: #E4EDE1;
+    transform: translateY(-2px);
+}
+
+.group-code-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border: 1px dashed rgba(66, 107, 87, 0.35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #365E4B;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.group-code-badge:hover {
+    background: #FFFFFF;
+    border-color: #426B57;
+}
+
+.group-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    max-width: 100%;
+}
+
+.group-title-row h3 {
+    margin: 0;
+}
+
+.group-title-row .group-code-badge {
+    margin-bottom: 0;
+    padding: 3px 7px;
+    font-size: 9px;
+}
+
+.group-role-badge {
+    align-self: flex-start;
+    margin-bottom: 6px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.role-admin {
+    background: #426B57;
+    color: #FFFFFF;
+}
+
+.role-member {
+    background: rgba(255, 255, 255, 0.75);
+    color: #526B59;
+}
+
+.member-pill-admin {
+    border: 1px solid rgba(66, 107, 87, 0.3);
+    background: rgba(255, 255, 255, 0.92);
+    font-weight: 700;
+}
