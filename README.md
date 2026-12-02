@@ -127,3 +127,5 @@ Ambele studente vor colabora la:
    npm install
 ```
 _rulare_: `node server.js`
+
+Site-ul web poate fi accesat la: _http://localhost:3000/_
