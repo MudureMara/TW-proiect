@@ -28,3 +28,17 @@ Aplicatia web urmareste o arhitectura 3-Tier Achitecture, impartita in component
 - *Backend -> PostgreSQL*: interogari SQL pentru citirea/scrierea entitatilor structurate si a metadatelor
 - *Backend -> MinIO*: salvarea documentelor binare si returnarea unei chei unice (`file-key`) catre backend
 - *Backend -> Mail Service*: trimiterea asincrona a codurilor de acces si a link-urilor de invitatie
+
+## Stadiul actual al implementarii 
+
+### _Componente implementate_
+- **`server.js`**: configureaza `express.json()`, `cors` si rutele `/auth`, `/groups`, `/tasks`
+- **`routes/requireAuth.js`**: autorizare care valideaza token-ul JWT primit in header-ul `Authorization: Bearer <token>` si ataseaza utilizatorul curent (`req.user`)
+- **`routes/register.js` & `routes/login.js`**: inregistrarea si autentificarea
+- **`routes/groups.js`**: gestioneaza crearea grupurilor cu cod unic, alaturarea pe baza de cod, listarea membrilor, vizualizarea si adaugarea sarcinilor intr-un grup cu generare de notificari
+- **`routes/tasks.js`**: actualizarea detaliilor sarcinilor si stergerea acestora
+- **directorul `/data/*.json`**: stratul temporar de persistena (`users.json`, `groups.json`, `group_members.json`, `tasks.json`, `notifications.json`), accesat prin `fs`.
+
+### _Comunicarea intre componentele implementate_
+1. **Client -> Server:** Interfata trimite cereri REST, iar rutele protejate trec mai intai prin `verifyToken`
+2. **Rute -> Persistenta (`fs`):** Fiecare ruta citeste datele din fisierele JSON corespunzatoare si salveaza modificarile pe disc, returnand raspunsul JSON catre client
