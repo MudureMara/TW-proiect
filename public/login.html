@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planify | Autentificare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/login.js" defer></script>
+</head>
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <section class="auth-intro">
+            <a href="login.html" class="brand">
+                <span class="brand-icon">P</span>
+                <span>Planify</span>
+            </a>
+
+            <div class="intro-content">
+                <span class="eyebrow">ORGANIZEAZĂ. COLABOREAZĂ. REUȘEȘTE.</span>
+
+                <h1>Mai mult timp pentru ce contează.</h1>
+
+                <p>
+                    Toate planurile, sarcinile și activitățile tale,
+                    într-un singur loc. Împreună, totul devine mai simplu.
+                </p>
+
+                <div class="weekly-card">
+                    <div class="weekly-heading">
+                        <div>
+                            <span class="small-label">PLANIFICAREA TA</span>
+                            <h3>Săptămâna aceasta</h3>
+                        </div>
+                        <span class="calendar-icon">▦</span>
+                    </div>
+
+                    <div class="week-days">
+                        <span>L</span>
+                        <span>M</span>
+                        <span>M</span>
+                        <span>J</span>
+                        <span>V</span>
+                        <span>S</span>
+                        <span>D</span>
+                    </div>
+
+                    <div class="week-progress">
+                        <div class="progress-track">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <span>Progresul tău începe cu un plan bun.</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="intro-footer">
+                Planifică mai simplu. Trăiește mai organizat.
+            </p>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-form-wrapper">
+
+                <span class="welcome-label">BINE AI REVENIT!</span>
+                <h2>Conectează-te la contul tău</h2>
+                <p class="form-description">
+                    Introdu datele tale pentru a continua.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Adresă de email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="nume@exemplu.ro"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <div class="password-heading">
+                            <label for="password">Parolă</label>
+                        </div>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Introdu parola"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <p id="loginMessage" class="form-message" aria-live="polite"></p>
+
+                    <button type="submit" class="primary-button">
+                        Autentificare
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Nu ai încă un cont?
+                    <a href="register.html">Creează un cont gratuit</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

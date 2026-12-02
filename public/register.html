@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planify | Creează cont</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/register.js" defer></script>
+</head>
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <section class="auth-intro">
+
+            <a href="login.html" class="brand">
+                <span class="brand-icon">P</span>
+                <span>Planify</span>
+            </a>
+
+            <div class="intro-content">
+                <span class="eyebrow">ÎNCEPE SĂ TE ORGANIZEZI</span>
+
+                <h1>Mai multă organizare. Mai puțin stres.</h1>
+
+                <p>
+                    Creează-ți contul Planify și adună într-un singur loc
+                    planurile, sarcinile și activitățile tale.
+                </p>
+
+                <div class="weekly-card">
+                    <div class="weekly-heading">
+                        <div>
+                            <span class="small-label">SPAȚIUL TĂU</span>
+                            <h3>Totul începe cu un plan.</h3>
+                        </div>
+                        <span class="calendar-icon">✦</span>
+                    </div>
+
+                    <div class="week-days">
+                        <span>✓</span>
+                        <span>✓</span>
+                        <span>✓</span>
+                        <span>•</span>
+                        <span>•</span>
+                        <span>•</span>
+                        <span>•</span>
+                    </div>
+
+                    <div class="week-progress">
+                        <div class="progress-track">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <span>Un loc pentru toate planurile tale.</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="intro-footer">
+                Planifică mai simplu. Trăiește mai organizat.
+            </p>
+
+        </section>
+
+        <section class="auth-form-section">
+
+            <div class="auth-form-wrapper">
+
+                <span class="welcome-label">BUN VENIT ÎN PLANIFY!</span>
+
+                <h2>Creează-ți contul</h2>
+
+                <p class="form-description">
+                    Completează datele de mai jos pentru a începe.
+                </p>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="name">Nume complet</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Numele tău"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresă de email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="nume@exemplu.ro"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Parolă</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Alege o parolă"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmă parola</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Introdu parola din nou"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <p
+                        id="registerMessage"
+                        class="form-message"
+                        aria-live="polite"
+                    ></p>
+
+                    <button type="submit" class="primary-button">
+                        Creează cont
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Ai deja un cont?
+                    <a href="login.html">Autentifică-te</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
