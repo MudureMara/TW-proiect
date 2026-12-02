@@ -38,6 +38,8 @@ Aplicatia web urmareste o arhitectura 3-Tier Achitecture, impartita in component
 - **`routes/groups.js`**: gestioneaza crearea grupurilor cu cod unic, alaturarea pe baza de cod, listarea membrilor, vizualizarea si adaugarea sarcinilor intr-un grup cu generare de notificari
 - **`routes/tasks.js`**: actualizarea detaliilor sarcinilor si stergerea acestora
 - **directorul `/data/*.json`**: stratul temporar de persistena (`users.json`, `groups.json`, `group_members.json`, `tasks.json`, `notifications.json`), accesat prin `fs`.
+- **`public/dashboard.html` & `public/js/dashboard.js`**: încarcă grupurile utilizatorului (`GET /groups`), membrii (`GET /groups/:groupID/members`) și sarcinile apropiate (`GET /groups/:groupID/tasks`); gestionează modalele pentru crearea unui grup nou și alăturarea pe bază de cod.
+- **`public/tasks.html` & `public/js/tasks.js`**: gestionează filtrarea sarcinilor după grup (inclusiv pre-filtrarea prin parametrul URL `?groupId=`) și status, bara de context a grupului (membri + roluri) și operațiile CRUD pe sarcini (`POST`, `PUT`, `DELETE`).
 
 ### _Comunicarea intre componentele implementate_
 1. **Client -> Server:** Interfata trimite cereri REST, iar rutele protejate trec mai intai prin `verifyToken`
